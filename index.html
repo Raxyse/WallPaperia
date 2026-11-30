@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WallPaperia - Wallpaper HP Kualitas HD & 4K</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- jsPDF untuk Struk PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Midtrans Snap Sandbox (Contoh) - Tidak mengubah UI -->
+    <script
+      type="text/javascript"
+      src="https://app.sandbox.midtrans.com/snap/snap.js"
+      data-client-key="Mid-client-m-yGERr06AWtnNuD"
+    ></script>
+  </head>
+  <body>
+    <!-- POP BACKGROUND ANIMASI -->
+    <div class="pop-bg">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="blob blob3"></div>
+    </div>
+
+    <!-- AUTH GATE / LOGIN POPUP AWAL -->
+    <div class="auth-gate" id="authGate">
+      <div class="auth-card">
+        <div class="logo" style="font-size: 2rem; margin-bottom: 10px">
+          Wall<span>Paperia</span>
+        </div>
+        <h2>Pilih Akses Masuk</h2>
+        <p>Silakan pilih login sebagai Admin atau Customer:</p>
+        <div class="auth-actions">
+          <button class="btn-primary" id="btnShowCustomerLogin">
+            👤 Login Customer
+          </button>
+          <button
+            class="btn-secondary"
+            id="btnShowAdminLogin"
+            style="background: #818cf8"
+          >
+            🔐 Login Admin
+          </button>
+          <button class="btn-secondary" id="btnGuest">
+            👀 Masuk sebagai Guest (Lihat Saja)
+          </button>
+        </div>
+
+        <!-- Form Login Customer -->
+        <div class="login-form" id="customerLoginForm">
+          <h3 style="margin-bottom: 10px; color: #38bdf8">Login Customer</h3>
+          <input type="text" id="custName" placeholder="Nama Lengkap Kamu" maxlength="50" autocomplete="name" />
+          <input type="text" id="custContact" placeholder="No. HP / Gmail" maxlength="80" autocomplete="email" />
+          <button class="btn-buy" id="doCustLogin" style="margin-top: 10px">
+            Masuk & Mulai Belanja
+          </button>
+        </div>
+
+        <!-- Form Login Admin -->
+        <div class="login-form" id="adminLoginForm">
+          <h3 style="margin-bottom: 10px; color: #f43f5e">Login Panel Admin</h3>
+          <input
+            type="text"
+            id="adminUser"
+            placeholder="Username (default: admin)"
+          />
+          <input
+            type="password"
+            id="adminPass"
+            placeholder="Password (default: admin123)"
+          />
+          <button
+            class="btn-buy"
+            id="doAdminLogin"
+            style="margin-top: 10px; background: #818cf8"
+          >
+            Masuk & Kelola Produk
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+      <div class="logo">Wall<span>Paperia</span></div>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        ☰
+      </button>
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cari wallpaper anime, pemandangan..."
+          aria-label="Cari wallpaper"
+          autocomplete="off"
+        />
+      </div>
+      <nav id="mainNav" aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="#hero">Beranda</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+          <li><a href="#fitur">Keunggulan</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <span id="userInfo" class="user-info"></span>
+
+        <!-- Fitur KHUSUS ADMIN -->
+        <button
+          id="adminManageBtn"
+          class="btn-secondary admin-only"
+          style="
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            background: #818cf8;
+            display: none;
+          "
+        >
+          ⚙ Kelola Produk
+        </button>
+        <button
+          id="salesBtn"
+          class="btn-secondary admin-only"
+          style="padding: 6px 14px; font-size: 0.85rem; display: none"
+        >
+          📊 Laporan Penjualan
+        </button>
+
+        <!-- Fitur CUSTOMER -->
+        <div class="wishlist-icon" id="wishlistBtn">
+          ❤ <span id="wishlistCount">0</span>
+        </div>
+        <div class="cart-icon" id="cartBtn">
+          🛒 <span id="cartCount">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <span class="badge">🔥 Koleksi Baru 2026</span>
+        <h1>
+          Percantik Tampilan HP Anda dengan
+          <span class="grad-text">Wallpaper Estetik</span>
+        </h1>
+        <p>
+          Koleksi wallpaper kualitas HD & 4K terlengkap untuk Android & iOS.
+          Dari Anime sampai Cyberpunk.
+        </p>
+        <a href="#katalog" class="btn-primary">Jelajahi Koleksi 🚀</a>
+        <div class="hero-stats">
+          <div><b>10K+</b> Download</div>
+          <div><b id="topRatingText">5.0/5</b> Rating</div>
+          <div><b>100%</b> HD & 4K</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-mockup">
+          <img id="topWallpaperImg" src="" alt="Wallpaper Rating Tertinggi" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Fitur -->
+    <section class="features" id="fitur">
+      <div class="feature-card">
+        <span>⚡</span>
+        <h3>Resolusi 4K</h3>
+        <p>Tajam di semua tipe HP</p>
+      </div>
+      <div class="feature-card">
+        <span>🎨</span>
+        <h3>No Watermark</h3>
+        <p>Bersih tanpa logo</p>
+      </div>
+      <div class="feature-card">
+        <span>📥</span>
+        <h3>Download Instan</h3>
+        <p>Langsung dapat setelah bayar</p>
+      </div>
+    </section>
+
+    <!-- Katalog -->
+    <section class="catalog-section" id="katalog">
+      <h2>Katalog Wallpaper</h2>
+      <div class="filter-container">
+        <button class="filter-btn active" data-category="all">Semua</button>
+        <button class="filter-btn" data-category="anime">Anime</button>
+        <button class="filter-btn" data-category="pemandangan">
+          Pemandangan
+        </button>
+        <button class="filter-btn" data-category="minimalis">Minimalis</button>
+        <button class="filter-btn" data-category="cyberpunk">Cyberpunk</button>
+      </div>
+      <div class="wallpaper-grid" id="wallpaperGrid"></div>
+      <p class="catalog-empty" id="catalogEmpty" hidden>
+        Wallpaper tidak ditemukan. Coba kata kunci atau kategori lain.
+      </p>
+    </section>
+
+    <!-- Modal Detail Produk -->
+    <div class="modal" id="detailModal">
+      <div class="modal-content detail-modal">
+        <span class="close-btn" id="closeDetail">&times;</span>
+        <img id="detailImg" src="" alt="" />
+        <div class="detail-info">
+          <h2 id="detailTitle"></h2>
+          <p id="detailCat" class="cat-badge"></p>
+          <p id="detailRating">⭐ 5.0 | Resolusi: 2160x3840 4K</p>
+          <p id="detailMeta" class="detail-meta"></p>
+          <div class="detail-price" id="detailPrice"></div>
+          <button class="btn-buy" id="detailBuyBtn">Beli Sekarang</button>
+          <button class="btn-secondary" id="detailWishlist">♡ Wishlist</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Wishlist -->
+    <div class="modal" id="wishlistModal">
+      <div class="modal-content">
+        <span class="close-btn" id="closeWishlistModal">&times;</span>
+        <h2>Wallpaper Favorit (Wishlist)</h2>
+        <div id="wishlistItems" class="cart-items"></div>
+      </div>
+    </div>
+
+    <!-- Modal Keranjang - ORIGINAL UI TETAP -->
+    <div class="modal" id="cartModal">
+      <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <h2>Keranjang Belanja</h2>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+          <div class="total-price">
+            Total: <span id="totalAmount">Rp 0</span>
+          </div>
+          <button class="btn-checkout" id="checkoutBtn">Bayar Sekarang</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL PAYMENT GATEWAY MIDTRANS - Hanya muncul saat checkout -->
+    <div class="modal" id="paymentModal">
+      <div
+        class="modal-content"
+        style="max-width: 520px; max-height: 90vh; overflow-y: auto"
+      >
+        <span class="close-btn" id="closePaymentModal">&times;</span>
+
+        <div id="paymentStep1">
+          <div
+            style="
+              background: #0f172a;
+              padding: 12px 15px;
+              border-radius: 10px;
+              border: 1px solid #334155;
+              margin-bottom: 15px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
+              <h2 style="font-size: 1.1rem">💳 Pembayaran</h2>
+              <div
+                style="
+                  background: white;
+                  padding: 4px 8px;
+                  border-radius: 5px;
+                  display: flex;
+                  gap: 5px;
+                  align-items: center;
+                "
+              >
+                <span
+                  style="color: #1a1a1a; font-weight: 800; font-size: 0.75rem"
+                  >Midtrans</span
+                >
+                <span style="color: #f43f5e; font-size: 0.6rem">SANDBOX</span>
+              </div>
+            </div>
+            <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 4px">
+              Contoh integrasi Midtrans Snap
+            </p>
+          </div>
+
+          <div
+            style="
+              background: #0f172a;
+              padding: 14px;
+              border-radius: 10px;
+              border: 1px solid #334155;
+            "
+          >
+            <h4 style="margin-bottom: 8px; font-size: 0.9rem">
+              Ringkasan Pesanan
+            </h4>
+            <div id="paymentOrderSummary"></div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-top: 10px;
+                padding-top: 10px;
+                border-top: 1px dashed #334155;
+                font-weight: 700;
+                color: #38bdf8;
+              "
+            >
+              <span>Total Bayar</span><span id="paymentTotalAmount">Rp 0</span>
+            </div>
+            <div style="font-size: 0.65rem; color: #64748b; margin-top: 5px">
+              Order: <span id="paymentOrderId">-</span> |
+              <span id="paymentCustomerName">-</span>
+            </div>
+          </div>
+
+          <h4 style="margin: 16px 0 10px 0; font-size: 0.9rem">
+            Pilih Metode Pembayaran
+          </h4>
+          <div
+            style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"
+            class="payment-methods-grid"
+          >
+            <button class="pay-method-card" data-method="gopay">
+              <div class="pay-icon">📱</div>
+              <div><strong>GoPay</strong><small>Saldo / QRIS</small></div>
+            </button>
+            <button class="pay-method-card" data-method="qris">
+              <div class="pay-icon">🔳</div>
+              <div><strong>QRIS</strong><small>Semua e-wallet</small></div>
+            </button>
+            <button class="pay-method-card" data-method="bca_va">
+              <div class="pay-icon">🏦</div>
+              <div><strong>BCA VA</strong><small>Transfer BCA</small></div>
+            </button>
+            <button class="pay-method-card" data-method="bni_va">
+              <div class="pay-icon">🏧</div>
+              <div><strong>BNI VA</strong><small>Transfer BNI</small></div>
+            </button>
+            <button class="pay-method-card" data-method="bri_va">
+              <div class="pay-icon">💳</div>
+              <div><strong>BRI VA</strong><small>BRIVA</small></div>
+            </button>
+            <button class="pay-method-card" data-method="credit_card">
+              <div class="pay-icon">💎</div>
+              <div><strong>Kartu Kredit</strong><small>Visa/Master</small></div>
+            </button>
+            <button class="pay-method-card" data-method="shopeepay">
+              <div class="pay-icon">🛍️</div>
+              <div><strong>ShopeePay</strong><small>Saldo SPay</small></div>
+            </button>
+            <button class="pay-method-card" data-method="indomaret">
+              <div class="pay-icon">🏪</div>
+              <div><strong>Indomaret</strong><small>Gerai</small></div>
+            </button>
+          </div>
+        </div>
+
+        <div id="paymentStep2" style="display: none">
+          <div
+            style="
+              text-align: center;
+              padding: 10px 0;
+              border-bottom: 1px solid #334155;
+              margin-bottom: 15px;
+            "
+          >
+            <h3 id="snapMethodTitle">Memproses Pembayaran...</h3>
+            <p id="snapMethodDesc" style="font-size: 0.8rem; color: #94a3b8">
+              Menghubungkan ke Midtrans Snap
+            </p>
+          </div>
+          <div
+            id="snapSimulationBody"
+            style="
+              background: white;
+              color: #0f172a;
+              border-radius: 12px;
+              padding: 18px;
+              min-height: 200px;
+            "
+          ></div>
+          <div style="display: flex; gap: 10px; margin-top: 15px">
+            <button class="btn-secondary" id="cancelPaymentBtn" style="flex: 1">
+              Batal
+            </button>
+            <button class="btn-primary" id="confirmPayBtn" style="flex: 1">
+              Saya Sudah Bayar
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="paymentStep3"
+          style="display: none; text-align: center; padding: 20px 0"
+        >
+          <div style="font-size: 3rem">✅</div>
+          <h2 style="color: #10b981; margin: 10px 0">Pembayaran Berhasil!</h2>
+          <p style="color: #94a3b8; font-size: 0.85rem">
+            via <span id="successMethodName">-</span> • settlement
+          </p>
+          <div
+            style="
+              background: #0f172a;
+              padding: 12px;
+              border-radius: 10px;
+              margin: 15px 0;
+              font-size: 0.8rem;
+              text-align: left;
+            "
+          >
+            <div style="display: flex; justify-content: space-between">
+              <span>Transaction ID:</span
+              ><span id="successTrxId" style="color: #38bdf8">-</span>
+            </div>
+            <div style="display: flex; justify-content: space-between">
+              <span>Status:</span><span style="color: #10b981">settlement</span>
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            id="continueToReceiptBtn"
+            style="width: 100%"
+          >
+            Lihat Struk & Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL KHUSUS ADMIN 1: Kelola Produk -->
+    <div class="modal" id="adminManageModal">
+      <div class="modal-content" style="max-width: 500px">
+        <span class="close-btn" id="closeAdminManageModal">&times;</span>
+        <h2>⚙ Kelola Produk Wallpaper (Admin)</h2>
+        <div class="login-form" style="display: block; margin-top: 15px">
+          <h4>Tambah Wallpaper Baru:</h4>
+          <input type="text" id="newTitle" placeholder="Judul Wallpaper" maxlength="60" />
+          <select
+            id="newCategory"
+            style="
+              width: 100%;
+              padding: 10px;
+              border-radius: 8px;
+              background: #0f172a;
+              color: white;
+              margin-bottom: 10px;
+              border: 1px solid #334155;
+            "
+          >
+            <option value="anime">Anime</option>
+            <option value="pemandangan">Pemandangan</option>
+            <option value="minimalis">Minimalis</option>
+            <option value="cyberpunk">Cyberpunk</option>
+          </select>
+          <input type="number" id="newPrice" placeholder="Harga (Rp)" min="1000" step="500" />
+          <input type="url" id="newImage" placeholder="URL Gambar (https://...)" />
+          <button
+            class="btn-primary"
+            id="btnAddWallpaper"
+            style="width: 100%; margin-top: 10px"
+          >
+            + Tambah ke Katalog
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL KHUSUS ADMIN 2: Laporan Penjualan (Harian / Bulanan / Rentang / Keseluruhan) -->
+    <div class="modal" id="salesModal" role="dialog" aria-modal="true" aria-labelledby="salesModalTitle">
+      <div class="modal-content sales-modal">
+        <span class="close-btn" id="closeSalesModal" role="button" tabindex="0" aria-label="Tutup laporan">&times;</span>
+        <div class="rp-title-row">
+          <h2 id="salesModalTitle">📊 Laporan Penjualan</h2>
+          <p class="rp-note">Khusus Admin • Data transaksi disimpan di browser ini (mode demo)</p>
+        </div>
+
+        <!-- Pemilih jenis periode -->
+        <div class="report-tabs" role="tablist" aria-label="Jenis periode laporan">
+          <button type="button" class="report-tab active" role="tab" data-mode="daily" aria-selected="true">📅 Harian</button>
+          <button type="button" class="report-tab" role="tab" data-mode="monthly" aria-selected="false">🗓 Bulanan</button>
+          <button type="button" class="report-tab" role="tab" data-mode="range" aria-selected="false">↔ Rentang Tanggal</button>
+          <button type="button" class="report-tab" role="tab" data-mode="all" aria-selected="false">♾ Keseluruhan</button>
+        </div>
+
+        <div class="report-layout">
+          <!-- Kolom kiri: kontrol periode + ekspor -->
+          <aside class="report-controls">
+            <!-- Harian -->
+            <div class="rp-panel" id="ctrlDaily">
+              <div class="field-row field-row-3">
+                <label class="field">Tanggal
+                  <select id="dailyDaySelect"></select>
+                </label>
+                <label class="field">Bulan
+                  <select id="dailyMonthSelect"></select>
+                </label>
+                <label class="field">Tahun
+                  <select id="dailyYearSelect"></select>
+                </label>
+              </div>
+              <div class="calendar-box">
+                <div class="calendar-header">
+                  <button type="button" id="prevMonthBtn" aria-label="Bulan sebelumnya">&lt;</button>
+                  <span id="calendarMonthYear" aria-live="polite"></span>
+                  <button type="button" id="nextMonthBtn" aria-label="Bulan berikutnya">&gt;</button>
+                </div>
+                <div class="calendar-weekdays">
+                  <div>Ming</div>
+                  <div>Sen</div>
+                  <div>Sel</div>
+                  <div>Rab</div>
+                  <div>Kam</div>
+                  <div>Jum</div>
+                  <div>Sab</div>
+                </div>
+                <div class="calendar-days" id="calendarDays"></div>
+                <p class="calendar-legend"><span class="dot"></span> ada penjualan</p>
+              </div>
+            </div>
+
+            <!-- Bulanan -->
+            <div class="rp-panel" id="ctrlMonthly" hidden>
+              <div class="month-nav">
+                <button type="button" id="reportPrevMonthBtn" aria-label="Bulan sebelumnya">&lt;</button>
+                <label class="field">Bulan
+                  <select id="monthlyMonthSelect"></select>
+                </label>
+                <label class="field">Tahun
+                  <select id="monthlyYearSelect"></select>
+                </label>
+                <button type="button" id="reportNextMonthBtn" aria-label="Bulan berikutnya">&gt;</button>
+              </div>
+              <p class="rp-hint">Menggabungkan semua transaksi pada bulan dan tahun yang dipilih.</p>
+            </div>
+
+            <!-- Rentang tanggal -->
+            <div class="rp-panel" id="ctrlRange" hidden>
+              <div class="field-row field-row-2">
+                <label class="field">Tanggal Mulai
+                  <input type="date" id="rangeStartInput" />
+                </label>
+                <label class="field">Tanggal Akhir
+                  <input type="date" id="rangeEndInput" />
+                </label>
+              </div>
+              <p class="rp-field-error" id="rangeError" role="alert" hidden></p>
+              <p class="rp-hint">Kedua tanggal batas ikut dihitung (inklusif).</p>
+            </div>
+
+            <!-- Keseluruhan -->
+            <div class="rp-panel" id="ctrlAll" hidden>
+              <p class="rp-hint" style="margin-top: 0">Menampilkan seluruh transaksi yang tersedia, dikelompokkan per bulan dan tahun.</p>
+              <p class="rp-hint" id="allTimeHint"></p>
+            </div>
+
+            <!-- Ekspor PDF -->
+            <div class="rp-export">
+              <h4>Ekspor PDF</h4>
+              <div class="rp-export-grid">
+                <button type="button" class="btn-export" id="printDailyReportPdfBtn" data-export="daily">📄 Harian</button>
+                <button type="button" class="btn-export" id="printMonthlyReportPdfBtn" data-export="monthly">🗓 Bulanan</button>
+                <button type="button" class="btn-export" id="printRangeReportPdfBtn" data-export="range">↔ Rentang</button>
+                <button type="button" class="btn-export" id="printAllReportPdfBtn" data-export="all">📑 Keseluruhan</button>
+              </div>
+              <small class="rp-hint">Tombol ekspor otomatis beralih ke jenis laporan yang dipilih, sehingga PDF selalu sama dengan yang tampil di layar.</small>
+            </div>
+          </aside>
+
+          <!-- Kolom kanan: dashboard -->
+          <section class="report-main" id="reportMain" aria-live="polite" aria-busy="false">
+            <div id="reportBody">
+              <div class="rp-loading"><span class="spinner"></span> Memuat laporan…</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Struk / Receipt Pembelian -->
+    <div class="modal" id="receiptModal">
+      <div class="modal-content receipt">
+        <div class="receipt-header">
+          <div class="logo">Wall<span>Paperia</span></div>
+          <p>Struk Pembelian Resmi</p>
+        </div>
+        <div id="receiptBody"></div>
+        <div class="receipt-actions">
+          <button class="btn-primary" id="downloadPdfBtn">
+            📄 Download Struk PDF
+          </button>
+          <button class="btn-secondary" id="closeReceipt">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="customAlertModal">
+      <div class="modal-content" style="text-align: center; max-width: 380px">
+        <div class="logo" style="font-size: 1.8rem; margin-bottom: 15px">
+          Wall<span>Paperia</span>
+        </div>
+        <p
+          id="customAlertText"
+          style="margin-bottom: 20px; color: #cbd5e1; font-size: 0.95rem"
+        ></p>
+        <button
+          class="btn-primary"
+          id="closeCustomAlertBtn"
+          style="width: 100%"
+        >
+          OK
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 WallPaperia. Dibuat dengan ❤ untuk pecinta estetik.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
